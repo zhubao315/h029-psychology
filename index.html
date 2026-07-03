@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>所有领域最终通向心理学 — 万学归心的认知升级</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Aurora Maximalism - Purple/Pink Gradient + Glow */
+        :root {
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #12122a;
+            --bg-tertiary: #1a1a3a;
+            --text-primary: #f0f0ff;
+            --text-secondary: #a0a0c0;
+            --text-muted: #6060a0;
+            --accent-purple: #A855F7;
+            --accent-pink: #EC4899;
+            --accent-cyan: #00F0FF;
+            --accent-blue: #3B82F6;
+            --gradient-main: linear-gradient(135deg, #A855F7 0%, #EC4899 50%, #00F0FF 100%);
+            --glow-purple: 0 0 30px rgba(168, 85, 247, 0.5);
+            --glow-pink: 0 0 30px rgba(236, 72, 153, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 26, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: 600;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-purple);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-size: 12px;
+            color: var(--accent-purple);
+            border: 1px solid var(--accent-purple);
+            padding: 6px 16px;
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 20px;
+            box-shadow: var(--glow-purple);
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 80px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 48px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            padding: 32px 0;
+            border-top: 1px solid rgba(168, 85, 247, 0.3);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 700;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 120px 0;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.1);
+        }
+
+        .section-header {
+            margin-bottom: 64px;
+        }
+
+        .section-tag {
+            font-size: 12px;
+            color: var(--accent-pink);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* Domains Grid */
+        .domains-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .domain-card {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 32px 24px;
+            border-radius: 16px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .domain-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-main);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .domain-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-purple);
+            box-shadow: var(--glow-purple);
+        }
+
+        .domain-card:hover::before {
+            opacity: 1;
+        }
+
+        .domain-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .domain-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .domain-weight {
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .domain-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Four Identities Section */
+        .identities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .identity-card {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 40px 32px;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .identity-card:hover {
+            border-color: var(--accent-purple);
+            box-shadow: var(--glow-purple);
+        }
+
+        .identity-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .identity-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .identity-subtitle {
+            font-size: 14px;
+            color: var(--accent-purple);
+            margin-bottom: 16px;
+        }
+
+        .identity-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Methods Section */
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .method-card {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 32px;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .method-card:hover {
+            border-color: var(--accent-pink);
+            box-shadow: var(--glow-pink);
+        }
+
+        .method-number {
+            font-size: 48px;
+            font-weight: 700;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .method-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .method-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 160px 0;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .cta-title {
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 700;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .cta-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+
+        .cta-button {
+            display: inline-block;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            background: var(--gradient-main);
+            padding: 18px 56px;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s;
+            position: relative;
+            box-shadow: var(--glow-purple);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(168, 85, 247, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            border-top: 1px solid rgba(168, 85, 247, 0.1);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-purple);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 32px;
+            }
+
+            .domains-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .identities-grid,
+            .methods-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <div class="logo">H-029 · 万学归心</div>
+            <nav>
+                <a href="#domains">领域验证</a>
+                <a href="#identities">四维身份</a>
+                <a href="#methods">核心方法</a>
+                <a href="#cta">开始</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-tag">H-029 · 8领域24案例验证</div>
+            <h1>
+                所有领域<br>
+                <span class="gradient-text">最终通向心理学</span>
+            </h1>
+            <p class="hero-subtitle">
+                无论是造火箭、写代码、做生意，还是搞艺术，只要一个领域发展到深处，触及到"人"的参与、决策或感知，它最终的瓶颈和解法都会指向心理学。
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">心理瓶颈占比</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">4.6/5</div>
+                    <div class="stat-label">平均心理权重</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">验证领域</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">验证案例</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="domains">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">// 01. 领域验证</div>
+                <h2 class="section-title">8个领域的系统性验证</h2>
+            </div>
+            <div class="domains-grid">
+                <div class="domain-card">
+                    <div class="domain-icon">💻</div>
+                    <div class="domain-name">计算机与AI</div>
+                    <div class="domain-weight">4.5/5</div>
+                    <div class="domain-desc">用户体验、团队协作、技术决策焦虑</div>
+                </div>
+                <div class="domain-card">
+                    <div class="domain-icon">🎨</div>
+                    <div class="domain-name">工业设计</div>
+                    <div class="domain-weight">4.8/5</div>
+                    <div class="domain-desc">用户心理、审美偏好、情感化设计</div>
+                </div>
+                <div class="domain-card">
+                    <div class="domain-icon">📊</div>
+                    <div class="domain-name">经济学</div>
+                    <div class="domain-weight">4.6/5</div>
+                    <div class="domain-desc">非理性决策、损失厌恶、锚定效应</div>
+                </div>
+                <div class="domain-card">
+                    <div class="domain-icon">👥</div>
+                    <div class="domain-name">管理学</div>
+                    <div class="domain-weight">4.7/5</div>
+                    <div class="domain-desc">领导力、团队动力、组织文化</div>
+                </div>
+                <div class="domain-card">
+                    <div class="domain-icon">🏥</div>
+                    <div class="domain-name">医学</div>
+                    <div class="domain-weight">4.4/5</div>
+                    <div class="domain-desc">患者依从性、医患沟通、安慰剂效应</div>
+                </div>
+                <div class="domain-card">
+                    <div class="domain-icon">⚽</div>
+                    <div class="domain-name">体育</div>
+                    <div class="domain-weight">4.8/5</div>
+                    <div class="domain-desc">心理韧性、压力管理、团队凝聚力</div>
+                </div>
+                <div class="domain-card">
+                    <div class="domain-icon">🎭</div>
+                    <div class="domain-name">艺术</div>
+                    <div class="domain-weight">4.9/5</div>
+                    <div class="domain-desc">创造力、情感表达、观众共鸣</div>
+                </div>
+                <div class="domain-card">
+                    <div class="domain-icon">🚀</div>
+                    <div class="domain-name">航天</div>
+                    <div class="domain-weight">4.5/5</div>
+                    <div class="domain-desc">极端环境心理、决策疲劳、团队配合</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="identities">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">// 02. 四维身份</div>
+                <h2 class="section-title">四大身份的心理学收敛</h2>
+            </div>
+            <div class="identities-grid">
+                <div class="identity-card">
+                    <div class="identity-icon">🏗️</div>
+                    <h3 class="identity-title">架构师</h3>
+                    <div class="identity-subtitle">机器心理学与组织行为学</div>
+                    <p class="identity-desc">
+                        从飞机大修到云原生与AI Agent，架构的本质演变：从控制"确定性"走向驾驭"不确定性"。康威定律指出系统架构是组织沟通结构的投射——复杂系统重构本质上是组织心理学的博弈。
+                    </p>
+                </div>
+                <div class="identity-card">
+                    <div class="identity-icon">📈</div>
+                    <h3 class="identity-title">投资人</h3>
+                    <div class="identity-subtitle">反脆弱心智与群体潜意识</div>
+                    <p class="identity-desc">
+                        市场不是数字组合，而是交易者"贪婪与恐惧"交织的放大器。投资的尽头是行为金融学——建立一套"反本能"防御机制，在周期拐点对抗自身的损失厌恶与群体的非理性狂热。
+                    </p>
+                </div>
+                <div class="identity-card">
+                    <div class="identity-icon">📚</div>
+                    <h3 class="identity-title">终身学习者</h3>
+                    <div class="identity-subtitle">认知锚定与知行破相</div>
+                    <p class="identity-desc">
+                        融合国学、心理学与城市文化，不是为了囤积知识，而是建立主客观世界的连接。阳明心学的"知行合一"即元认知训练——用心理学作为解剖刀，观察何时陷入信息焦虑、何时陷入知识障。
+                    </p>
+                </div>
+                <div class="identity-card">
+                    <div class="identity-icon">🎨</div>
+                    <h3 class="identity-title">生活艺术家</h3>
+                    <div class="identity-subtitle">心流体验与存在主义意义</div>
+                    <p class="identity-desc">
+                        从马拉松的极点、葡萄酒的感官微调，到游戏王者局的瞬时决策——用艺术的方式对抗生活的熵增。通过晨间仪式、美学实践，在无常的世界里主动创造心流（Flow）和主观意义。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="methods">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">// 03. 核心方法</div>
+                <h2 class="section-title">跨界整合的心智桥梁</h2>
+            </div>
+            <div class="methods-grid">
+                <div class="method-card">
+                    <div class="method-number">01</div>
+                    <h3 class="method-title">主客体对调法</h3>
+                    <p class="method-desc">
+                        将技术对象"拟人化"，将心理现象"架构化"。调试AI Agent时，不是"这代码有bug"，而是"这个Agent有特定人格缺陷和记忆边界，用管理心理学去调教"。
+                    </p>
+                </div>
+                <div class="method-card">
+                    <div class="method-number">02</div>
+                    <h3 class="method-title">德鲁克机会矩阵</h3>
+                    <p class="method-desc">
+                        紧扣驱动力——"成果源于挖掘机会，而非解决问题"。解决问题是防御心理（逃避痛苦），挖掘机会是探索心理（追求进化）。砍掉80%补短板任务，聚焦跨界复利。
+                    </p>
+                </div>
+                <div class="method-card">
+                    <div class="method-number">03</div>
+                    <h3 class="method-title">情绪逆向交易日志</h3>
+                    <p class="method-desc">
+                        在复盘模板中增加"多巴胺与皮质醇记录"。赚钱 = 认知变现，亏钱 = 情绪失控的税。追踪情绪模式，建立反本能防御机制。
+                    </p>
+                </div>
+                <div class="method-card">
+                    <div class="method-number">04</div>
+                    <h3 class="method-title">具身认知仪式</h3>
+                    <p class="method-desc">
+                        用身体的秩序为精神定调，拒绝纯脑力空转。跑鞋落地 = "今天我是生活艺术家"的心理锚定。倒一杯葡萄酒时调动全感官，从聚焦模式切换到发散模式。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta" class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">万学归心</h2>
+            <p class="cta-subtitle">
+                你不是在同时做四件事，你是在以心理学为底色，通过架构师的手艺、投资人的眼光、学习者的头脑，最终活成了一个有趣的生活艺术家。
+            </p>
+            <a href="#domains" class="cta-button">探索验证数据</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-inner">
+            <div class="footer-text">
+                数据来源：8领域24案例系统性验证 | 假设：H-029
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com" target="_blank">GitHub</a>
+                <a href="#domains">领域验证</a>
+                <a href="#methods">核心方法</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
